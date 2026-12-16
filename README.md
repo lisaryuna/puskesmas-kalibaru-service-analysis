@@ -1,116 +1,192 @@
-# Puskesmas Kalibaru Service Analysis
 
-Analisis pola pemanfaatan layanan dan kunjungan Puskesmas Kalibaru periode Januari 2024–Agustus 2026 menggunakan Python dan Tableau.
+# Membaca Pola Pelayanan Puskesmas Kalibaru
 
-## Project Overview
+Analisis dan visualisasi pola kunjungan serta pemanfaatan layanan Puskesmas Kalibaru, Kabupaten Hulu Sungai Tengah, berdasarkan Buku Kas Umum (BKU) periode Januari 2024–Agustus 2026.
 
-Proyek ini bertujuan mengidentifikasi pola kunjungan, pemanfaatan layanan farmasi dan administratif, serta hubungan antarlayanan berdasarkan data Buku Kas Umum (BKU) Puskesmas Kalibaru.
+Project ini dikembangkan sebagai bagian dari Ujian Akhir Semester (UAS) mata kuliah Analisis Data dan Visualisasi Informasi.
 
-Analisis dilakukan melalui tahapan data cleaning, validasi data, exploratory data analysis (EDA), dan pengembangan dashboard interaktif untuk mendukung evaluasi pelayanan berbasis data.
+## 1. Latar Belakang
 
-## Analysis Objectives
+Buku Kas Umum (BKU) Puskesmas memuat catatan transaksi yang berkaitan dengan pelayanan kesehatan. Catatan tersebut dapat diolah untuk memperoleh informasi mengenai pola kunjungan, pemanfaatan layanan, serta perubahan kebutuhan pelayanan dari waktu ke waktu.
 
-- Mengidentifikasi pola kunjungan berdasarkan hari operasional.
-- Menganalisis tren pemanfaatan layanan farmasi.
-- Mengevaluasi dinamika layanan administratif.
-- Mengidentifikasi hubungan pemanfaatan antarlayanan menggunakan Lift.
-- Membandingkan distribusi kunjungan pada awal, tengah, dan akhir bulan.
+Analisis ini dilakukan untuk memahami perbedaan kepadatan kunjungan, pemanfaatan layanan farmasi dan administratif, serta keterkaitan antarlayanan. Hasil analisis diharapkan dapat menjadi bahan pendukung evaluasi dan perencanaan pelayanan Puskesmas.
 
-## Tools & Technologies
+## 2. Dataset
 
-- **Python** — Data cleaning dan analisis data.
-- **Pandas & NumPy** — Pengolahan dan transformasi data.
-- **Matplotlib & Seaborn** — Visualisasi eksploratif.
-- **Jupyter Notebook** — Dokumentasi proses analisis.
-- **Microsoft Excel** — Penyimpanan hasil pengolahan data.
-- **Tableau Public** — Pengembangan dashboard interaktif.
+- **Sumber:** Buku Kas Umum (BKU) Puskesmas Kalibaru
+- **Periode:** Januari 2024–Agustus 2026
+- **Cakupan waktu:** 32 bulan
+- **Jumlah baris data awal:** 5.852
+- **Jumlah baris setelah deduplikasi:** 5.851
+- **Jumlah detail layanan bersih:** 3.918
+- **Jumlah kunjungan tercatat:** 3.050
+- **Jumlah hari operasional:** 793 hari
 
-## Dataset Overview
+Untuk menjaga kerahasiaan data, repository ini menyediakan data agregat hasil pengolahan yang mendukung temuan analisis. Data mentah BKU tidak disertakan dalam folder dataset publik.
 
-| Indikator | Nilai |
+Data agregat tersedia pada folder [data](./data).
+
+## 3. Tujuan Analisis
+
+1. Mengidentifikasi pola kunjungan berdasarkan hari dan periode kalender.
+2. Menganalisis tren pemanfaatan layanan puyer dan sediaan sirup.
+3. Mengidentifikasi perubahan pemanfaatan layanan administratif.
+4. Menganalisis keterkaitan antarpasangan layanan berdasarkan nilai Lift.
+5. Membandingkan sebaran kunjungan harian pada awal, tengah, dan akhir bulan.
+6. Menyajikan hasil analisis melalui dashboard interaktif dan poster visualisasi data.
+
+## 4. Tools
+
+| Tools | Penggunaan |
+|---|---|
+| Microsoft Excel | Pemeriksaan data sumber dan penyimpanan hasil pengolahan |
+| Python | Pembersihan, transformasi, audit kualitas data, dan analisis |
+| Google Colab | Lingkungan pengembangan notebook |
+| Pandas dan NumPy | Manipulasi data dan perhitungan statistik |
+| Tableau Public | Visualisasi dan dashboard interaktif |
+| Canva dan PowerPoint | Penyusunan poster dan materi presentasi |
+| GitHub | Dokumentasi project |
+
+## 5. Tahapan Pengolahan Data
+
+Pengolahan data dilakukan melalui beberapa tahapan:
+
+1. **Data Integration** — Menggabungkan catatan BKU dari periode 2024–2026.
+2. **Data Quality Assessment** — Memeriksa kelengkapan, konsistensi, validitas, dan kualitas data.
+3. **Data Cleaning** — Menangani duplikasi, ketidaksesuaian tanggal, serta variasi penulisan layanan.
+4. **Data Transformation** — Membentuk struktur detail layanan dan unit kunjungan.
+5. **Feature Engineering** — Membentuk variabel waktu, kategori layanan, status operasional, dan status Ramadan.
+6. **Exploratory Data Analysis (EDA)** — Mengidentifikasi pola, tren, perbandingan, dan keterkaitan antarlayanan.
+7. **Data Visualization** — Menyajikan hasil analisis melalui dashboard Tableau dan poster A3.
+
+Notebook pengolahan data tersedia pada folder [notebooks](./notebooks).
+
+## 6. Dashboard
+
+Dashboard dikembangkan menggunakan Tableau Public dengan empat KPI utama dan lima visualisasi.
+
+![Dashboard Puskesmas Kalibaru](./dashboard/Dashboard%20Kalibaru.png)
+
+### Key Performance Indicators (KPI)
+
+| Indikator | Hasil |
 |---|---:|
-| Periode analisis | Januari 2024–Agustus 2026 |
-| Baris data awal | 5.852 |
 | Kunjungan tercatat | 3.050 |
 | Detail layanan | 3.918 |
-| Hari operasional | 793 |
 | Rata-rata kunjungan per hari buka | 3,84 |
 | Proporsi kunjungan Rawat Umum | 60,9% |
 
-## Data Analysis Workflow
+### Visualisasi
 
-1. **Data Understanding** — Memahami struktur, karakteristik, dan kualitas data BKU.
-2. **Data Cleaning** — Menangani duplikasi, ketidakkonsistenan tanggal, nilai kosong, dan kesalahan pencatatan.
-3. **Data Transformation** — Standardisasi kategori layanan, pembentukan ID kunjungan, dan kalender operasional.
-4. **Exploratory Data Analysis** — Eksplorasi pola temporal, distribusi kunjungan, tren layanan, dan asosiasi antarlayanan.
-5. **Data Visualization** — Pengembangan dashboard interaktif menggunakan Tableau.
-6. **Insight & Recommendation** — Penyusunan temuan dan rekomendasi berdasarkan hasil analisis.
+| Visualisasi | Tujuan |
+|---|---|
+| Calendar Heatmap | Mengidentifikasi pola kunjungan harian berdasarkan kalender |
+| Line Chart | Mengamati tren mingguan pemanfaatan layanan farmasi |
+| Stacked Bar Chart | Mengamati perubahan jumlah dan komposisi layanan administratif |
+| Lift Matrix Heatmap | Mengidentifikasi keterkaitan antarpasangan layanan |
+| Box Plot | Membandingkan sebaran kunjungan harian berdasarkan bagian bulan |
 
-## Key Findings
+Dashboard dilengkapi dengan pilihan tahun, filter Ramadan khusus kalender, serta tooltip untuk membantu eksplorasi data.
 
-### 01. Pola Kunjungan Harian
+File project Tableau tersedia pada folder [dashboard](./dashboard).
 
-Rata-rata kunjungan pada Selasa mencapai 4,53 per hari buka, sekitar 54% lebih tinggi dibandingkan Jumat yang mencapai 2,95.
+## 7. Key Insights
 
-### 02. Pemanfaatan Layanan Farmasi
+### 7.1. Perbedaan Kepadatan Kunjungan Antarhari
 
-Puyer tercatat pada 229 kunjungan, sedangkan Sediaan Sirup tercatat pada 87 kunjungan. Pemanfaatan Puyer tercatat 2,63 kali lebih sering.
+Rata-rata kunjungan pada Selasa mencapai 4,53 kunjungan per hari buka, sedangkan Jumat mencapai 2,95 kunjungan.
 
-### 03. Dinamika Layanan Administratif
+Rata-rata kunjungan Selasa sekitar **54% lebih tinggi dibandingkan Jumat**. Perbedaan tersebut menunjukkan bahwa beban pelayanan tidak merata sepanjang minggu sehingga pembagian petugas perlu mempertimbangkan pola kunjungan antarhari.
 
-Layanan Surat Keterangan Sehat (SKH) mencapai 32 kunjungan pada September 2025, atau 3,37 kali median bulanan sebesar 9,5 kunjungan.
+### 7.2. Pemanfaatan Layanan Farmasi
 
-### 04. Hubungan Pemanfaatan Antarlayanan
+Puyer tercatat pada 229 kunjungan, sedangkan sediaan sirup tercatat pada 87 kunjungan. Puyer juga muncul dalam 99 minggu pencatatan, dibandingkan sediaan sirup dalam 47 minggu.
 
-Pemeriksaan Gula Darah dan Kolesterol tercatat bersama dalam 58 kunjungan dengan nilai Lift sebesar 25,39. Temuan ini menunjukkan asosiasi positif dalam pemanfaatan kedua layanan.
+Puyer tercatat **2,63 kali lebih sering** dan lebih rutin dibandingkan sediaan sirup. Temuan ini menunjukkan perbedaan pola pemanfaatan kedua layanan farmasi yang dapat menjadi bahan evaluasi kebutuhan persediaan bersama data stok aktual.
 
-### 05. Distribusi Kunjungan Harian
+### 7.3. Lonjakan Layanan Administratif
 
-Awal, tengah, dan akhir bulan memiliki median yang sama, yaitu 3 kunjungan per hari buka. Namun, terdapat lonjakan kunjungan harian hingga 32 kunjungan.
+Layanan Surat Keterangan Sehat (SKH) mencapai 32 kunjungan pada September 2025, dibandingkan median bulanan sebesar 9,5 kunjungan.
 
-## Interactive Dashboard
+Jumlah tersebut mencapai **3,37 kali median bulanan**. Lonjakan ini menunjukkan bahwa kebutuhan pelayanan administratif dapat meningkat tajam pada periode tertentu dan perlu ditelusuri faktor yang melatarbelakanginya.
 
-**Membaca Pola Pelayanan Puskesmas Kalibaru**
+### 7.4. Keterkaitan Pemeriksaan Gula Darah dan Kolesterol
 
-Dashboard terdiri atas empat KPI dan lima visualisasi utama:
+Pemeriksaan gula darah dan kolesterol tercatat bersama dalam 58 kunjungan, dengan nilai Lift sebesar **25,39**.
 
-- Calendar Heatmap
-- Tren Pemanfaatan Layanan Farmasi
-- Dinamika Layanan Administratif
-- Lift Matrix
-- Box Plot Sebaran Kunjungan Harian
+Sebanyak **55,8% kunjungan dengan pemeriksaan gula darah** juga mencatat pemeriksaan kolesterol. Pola kemunculan bersama tersebut menunjukkan pentingnya memperhatikan kesiapan kedua layanan laboratorium secara terpadu.
 
-Dashboard dilengkapi parameter pemilihan tahun serta filter Ramadan khusus Calendar Heatmap.
+Nilai Lift menunjukkan kekuatan keterkaitan pencatatan antarlayanan dan tidak membuktikan hubungan sebab-akibat.
 
-Tautan dashboard Tableau Public akan ditambahkan setelah publikasi.
+### 7.5. Kepadatan Kunjungan Sepanjang Bulan
 
-## Recommendations
+Median kunjungan pada awal, tengah, dan akhir bulan sama-sama sebesar tiga kunjungan per hari buka. Namun, jumlah kunjungan harian tertinggi pada masing-masing bagian bulan mencapai 26, 32, dan 25 kunjungan.
 
-- Mengevaluasi pembagian beban pelayanan berdasarkan pola kunjungan antarhari.
-- Menelusuri penyebab lonjakan layanan administratif untuk mengantisipasi peningkatan kebutuhan pelayanan.
-- Menggunakan pola pemanfaatan layanan bersama data stok aktual untuk mengevaluasi kesiapan farmasi dan laboratorium.
+Temuan ini menunjukkan bahwa hari dengan kunjungan tinggi dapat terjadi sepanjang bulan. Posisi tanggal dalam bulan saja belum cukup untuk menentukan kapan pelayanan akan lebih ramai.
 
-## Limitations
+## 8. Impact and Recommendation
 
-- Kunjungan tercatat tidak merepresentasikan jumlah pasien unik.
-- Data BKU merupakan catatan administratif dan bukan rekam medis lengkap.
-- Lima kunjungan pada empat tanggal hari tutup dipertahankan sebagai anomali operasional.
-- Hari tanpa catatan belum tentu merupakan hari tanpa pelayanan.
-- Nilai Lift menunjukkan asosiasi, bukan hubungan sebab-akibat.
-- Data mentah tidak dipublikasikan untuk menjaga kerahasiaan informasi.
+| Aspek | Dampak Temuan | Rekomendasi |
+|---|---|---|
+| Operasional | Beban pelayanan berbeda antarhari dan lonjakan kunjungan dapat terjadi sepanjang bulan. | Evaluasi pembagian jadwal petugas dan kesiapan kapasitas pelayanan, terutama pada hari yang cenderung lebih ramai. |
+| Administrasi | Kebutuhan Surat Keterangan Sehat dapat meningkat tajam pada periode tertentu. | Telusuri faktor penyebab lonjakan dan antisipasi kebutuhan petugas serta dokumen administratif. |
+| Farmasi | Puyer lebih sering dan lebih rutin tercatat dibandingkan sediaan sirup. | Gunakan pola pemanfaatan layanan bersama data stok aktual untuk mengevaluasi kebutuhan persediaan. |
+| Laboratorium | Pemeriksaan gula darah dan kolesterol sering tercatat dalam kunjungan yang sama. | Evaluasi kesiapan alat, bahan, dan alur pelayanan kedua pemeriksaan secara terpadu. |
 
-## Repository Contents
+## 9. Poster A3
 
-- [Jupyter Notebook](./notebooks/) — Dokumentasi data cleaning dan exploratory data analysis.
+### Kapan Puskesmas Padat, Apa Persiapan yang Tepat?
 
-Dashboard dan poster penelitian akan ditambahkan setelah finalisasi publikasi.
+Poster dikembangkan menggunakan pendekatan data storytelling untuk menyampaikan hasil analisis kepada masyarakat umum melalui visualisasi, angka utama, insight, serta rekomendasi pelayanan.
+
+![Poster A3 Puskesmas Kalibaru](./poster/Poster%20A3.png)
+
+File poster tersedia pada folder [poster](./poster).
+
+## 10. Struktur Repository
+
+    puskesmas-kalibaru-service-analysis/
+    ├── dashboard/
+    │   ├── Dashboard Kalibaru.png
+    │   └── Dashboard_Kalibaru_Final.twbx
+    ├── data/
+    │   ├── asosiasi_pemeriksaan.csv
+    │   ├── kunjungan_bulanan.csv
+    │   ├── pola_hari_dan_posisi_bulan.csv
+    │   ├── ringkasan_administrasi.csv
+    │   ├── ringkasan_farmasi.csv
+    │   ├── ringkasan_kpi.csv
+    │   └── README.md
+    ├── notebooks/
+    │   └── Notebook pengolahan data (.ipynb)
+    ├── poster/
+    │   └── Poster A3.png
+    ├── .gitignore
+    └── README.md
+
+## 11. Keterbatasan Analisis
+
+- BKU merupakan catatan administratif sehingga belum tentu mencakup seluruh aktivitas pelayanan Puskesmas.
+- Jumlah kunjungan yang terbentuk melalui pengolahan data tidak merepresentasikan jumlah pasien unik.
+- Hari tanpa catatan kunjungan belum tentu merupakan hari tanpa aktivitas pelayanan.
+- Frekuensi pencatatan layanan farmasi tidak menunjukkan jumlah obat yang diberikan.
+- Keterkaitan antarlayanan tidak membuktikan hubungan sebab-akibat.
+- Reproduksi seluruh tahapan pengolahan membutuhkan akses terhadap data sumber yang tidak disediakan dalam folder dataset publik.
+
+## 12. Kesimpulan
+
+Hasil analisis menunjukkan adanya perbedaan pola kunjungan antarhari, variasi pemanfaatan layanan farmasi, lonjakan layanan administratif, serta keterkaitan pemeriksaan laboratorium.
+
+Informasi tersebut dapat digunakan sebagai bahan pendukung evaluasi pembagian petugas, kesiapan kapasitas pelayanan, dan perencanaan kebutuhan farmasi serta laboratorium.
+
+Dashboard interaktif dan poster A3 menyajikan temuan tersebut melalui pendekatan visual yang disesuaikan dengan kebutuhan pengguna.
 
 ## Author
 
-**[lisaryuna](https://github.com/lisaryuna)**
+**Noor Khalisa**  
+NIM: 2410817220012  
+Program Studi Statistika  
+Universitas Lambung Mangkurat
 
-Academic Data Analytics Project — 2026
-
----
-
-*Transforming administrative data into actionable healthcare insights.*
+Ujian Akhir Semester — Analisis Data dan Visualisasi Informasi  
+2026
